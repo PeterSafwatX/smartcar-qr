@@ -15,7 +15,7 @@ async function getVehicleByQrToken(req, res) {
                 plate_number: true,
                 car_name: true,
                 year_model: true,
-                user: { select: { user_id: true, username: true, phone: true } },
+                user: { select: { user_id: true, username: true } },
             },
         });
         if (!vehicle) return res.status(404).json({ success: false, message: "QR code not found." });

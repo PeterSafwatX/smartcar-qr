@@ -257,6 +257,11 @@ export default function Profile() {
       <main className="page-shell dashboard-page">
         <section className="home-card profile-card">
           <p className="state-message state-message--error">{error || 'Unable to load profile.'}</p>
+          <div style={{ marginTop: '1rem' }}>
+            <button type="button" className="btn btn-outline" onClick={handleLogout}>
+              Log Out
+            </button>
+          </div>
         </section>
       </main>
     );
