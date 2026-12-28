@@ -4,8 +4,6 @@ export default function ProfileSidebar({ user, section, onSectionChange, onLogou
     ['personal', 'Personal & Vehicle', 'car'],
     ['password', 'Password & Security', 'lock'],
     ['appearance', 'Appearance', 'palette'],
-    ['help', 'Help Center', 'help'],
-    ['about', 'About Application', 'info'],
   ];
 
   return (
@@ -46,12 +44,6 @@ export default function ProfileSidebar({ user, section, onSectionChange, onLogou
               )}
               {icon === 'palette' && (
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12" /><circle cx="7.5" cy="10" r="1" /><circle cx="10" cy="7" r="1" /><circle cx="14" cy="7" r="1" /><circle cx="16.5" cy="10" r="1" /></svg>
-              )}
-              {icon === 'help' && (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.5 1-1.5 1.7V14" /><circle cx="12" cy="17" r=".8" /></svg>
-              )}
-              {icon === 'info' && (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 10v7" /><circle cx="12" cy="7" r=".8" /></svg>
               )}
             </span>
             {label}

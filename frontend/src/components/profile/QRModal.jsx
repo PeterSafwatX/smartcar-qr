@@ -1,9 +1,7 @@
-import { useRef } from 'react';
 import { QRCodeCanvas } from 'qrcode.react';
 
 export default function QRModal({ qrUrl, onClose, onDownload, onCopy }) {
   const modalCanvasId = 'profile-qr-modal';
-  const canvasRef = useRef(null);
 
   const handleDownload = () => {
     if (onDownload) onDownload(modalCanvasId);
@@ -26,7 +24,7 @@ export default function QRModal({ qrUrl, onClose, onDownload, onCopy }) {
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', margin: '1rem 0' }}>
           <div className="profile-qr-canvas-box">
-            <QRCodeCanvas ref={canvasRef} id={modalCanvasId} value={qrUrl} size={240} includeMargin />
+            <QRCodeCanvas id={modalCanvasId} value={qrUrl} size={240} includeMargin />
           </div>
         </div>
         <div className="profile-qr-url-box" style={{ margin: '0 auto 1.25rem' }}>

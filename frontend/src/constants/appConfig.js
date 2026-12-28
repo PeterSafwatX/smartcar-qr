@@ -1,7 +1,5 @@
-export const SUPPORT_EMAIL = 'support@smartcar-qr.app';
-export const GOOGLE_MAPS_BASE_URL = 'https://maps.google.com/?q=';
-export const QR_PATH_PREFIX = '/qr';
-export const API_FALLBACK_MESSAGE = 'Unable to reach the server. Please check your connection.';
+const GOOGLE_MAPS_BASE_URL = 'https://maps.google.com/?q=';
+const QR_PATH_PREFIX = '/qr';
 
 export function buildQrUrl(qrToken) {
   if (!qrToken) return '';

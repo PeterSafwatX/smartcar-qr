@@ -1,4 +1,4 @@
-export const THEME_KEY = 'theme';
+const THEME_KEY = 'theme';
 
 export function resolveTheme(stored) {
   if (stored === 'light' || stored === 'dark') {

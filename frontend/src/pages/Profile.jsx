@@ -8,15 +8,13 @@ import {
   updateMyProfile,
 } from '../services/api';
 import { applyTheme, getStoredTheme, resolveTheme } from '../utils/theme';
-import { SUPPORT_EMAIL, buildQrUrl } from '../constants/appConfig';
+import { buildQrUrl } from '../constants/appConfig';
 import ProfileHeader from '../components/profile/ProfileHeader';
 import ProfileSidebar from '../components/profile/ProfileSidebar';
 import { AccountDisplay, AccountEditForm } from '../components/profile/AccountSection';
 import { PersonalDisplay, PersonalEditForm } from '../components/profile/PersonalSection';
 import PasswordSection from '../components/profile/PasswordSection';
 import AppearanceSection from '../components/profile/AppearanceSection';
-import HelpSection from '../components/profile/HelpSection';
-import AboutSection from '../components/profile/AboutSection';
 import QRModal from '../components/profile/QRModal';
 import '../styles/auth.css';
 
@@ -60,11 +58,8 @@ export default function Profile() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [section, setSection] = useState('account');
-  const [helpMessages, setHelpMessages] = useState([]);
-  const [helpInput, setHelpInput] = useState('');
   const [theme, setTheme] = useState(() => resolveTheme(getStoredTheme()));
   const successTimeoutRef = useRef(null);
-  const qrCanvasRef = useRef(null);
 
   useEffect(() => {
     applyTheme(theme);
@@ -191,7 +186,7 @@ export default function Profile() {
 
   const downloadQr = (id = 'profile-qr-modal') => {
     try {
-      const canvas = document.getElementById(id) || qrCanvasRef.current;
+      const canvas = document.getElementById(id);
       if (!canvas) return;
       const url = canvas.toDataURL('image/png');
       const a = document.createElement('a');
@@ -215,31 +210,6 @@ export default function Profile() {
     } catch {
       // fallback
     }
-  };
-
-  const handleHelpQuery = (q) => {
-    const text = String(q).toLowerCase();
-    let reply = `I'm here to help. Try selecting a topic or contact ${SUPPORT_EMAIL}.`;
-    if (text.includes('register') || text.includes('vehicle')) {
-      reply = 'To register a vehicle, complete your personal, emergency contact, and vehicle details on the registration page.';
-    } else if (text.includes('qr') || text.includes('scan') || text.includes('download')) {
-      reply = 'Open the Users page to view, download, or copy your QR link. Anyone who scans it can reach you securely through SmartCar QR.';
-    } else if (text.includes('issue') || text.includes('bug') || text.includes('report')) {
-      reply = `Please email ${SUPPORT_EMAIL} with a short description and steps to reproduce any issue.`;
-    }
-    setHelpMessages((h) => [...h, { from: 'bot', text: reply }]);
-  };
-
-  const askHelpQuestion = (question) => {
-    setHelpMessages((h) => [...h, { from: 'user', text: question }]);
-    handleHelpQuery(question);
-  };
-
-  const submitHelpQuestion = () => {
-    const question = helpInput.trim();
-    if (!question) return;
-    askHelpQuestion(question);
-    setHelpInput('');
   };
 
   if (loading) {
@@ -326,16 +296,6 @@ export default function Profile() {
                   />
                 )}
                 {section === 'appearance' && <AppearanceSection theme={theme} onChange={setTheme} />}
-                {section === 'help' && (
-                  <HelpSection
-                    helpMessages={helpMessages}
-                    helpInput={helpInput}
-                    setHelpInput={setHelpInput}
-                    onAsk={askHelpQuestion}
-                    onSubmit={submitHelpQuestion}
-                  />
-                )}
-                {section === 'about' && <AboutSection />}
               </>
             )}
           </div>

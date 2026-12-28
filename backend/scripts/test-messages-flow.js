@@ -192,7 +192,7 @@ async function runTests() {
     console.log(`✓ User B has ${inboxB3.data.messages.length} total threads.`);
     const emergencyThread = inboxB3.data.messages.find(t => t.emergency === true);
     if (!emergencyThread) throw new Error("Emergency thread not found in User B's inbox!");
-    console.log(`✓ Emergency thread found: ${emergencyThread.label}, Emergency tag: ${emergencyThread.emergency}`);
+    console.log(`✓ Emergency thread found: ${emergencyThread.senderName}, Emergency tag: ${emergencyThread.emergency}`);
 
     // Step 9: User B replies to emergency alert
     console.log("\n9. User B replies to emergency alert...");

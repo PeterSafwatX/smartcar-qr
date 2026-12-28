@@ -1,4 +1,4 @@
-export const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 export function buildApiUrl(path = '') {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`;
@@ -169,10 +169,6 @@ export async function sendMessage(token, threadId, message, mode = 'default') {
   });
 
   return parseResponse(response);
-}
-
-export async function sendAutoReply(token, threadId, mode = 'default') {
-  return sendMessage(token, threadId, '', mode);
 }
 
 export async function markThreadRead(token, threadId) {
