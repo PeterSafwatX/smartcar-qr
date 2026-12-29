@@ -1,3 +1,5 @@
+import Button from '../Button';
+
 export default function ProfileSidebar({ user, section, onSectionChange, onLogout }) {
   const navItems = [
     ['account', 'Account Details', 'user'],
@@ -49,10 +51,10 @@ export default function ProfileSidebar({ user, section, onSectionChange, onLogou
             {label}
           </button>
         ))}
-        <button type="button" onClick={onLogout} className="profile-logout-btn">
+        <Button variant="danger" onClick={onLogout} className="profile-logout-btn">
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" /><path d="M16 17l5-5-5-5" /><path d="M21 12H9" /></svg>
           Log Out
-        </button>
+        </Button>
       </nav>
     </aside>
   );

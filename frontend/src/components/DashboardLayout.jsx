@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import BrandMark from './BrandMark';
 import { useMessagesPoll } from '../context/MessagesPollContext';
+import Button from './Button';
 
 function DashboardLayout() {
   const navigate = useNavigate();
@@ -124,12 +125,12 @@ function DashboardLayout() {
           </div>
 
           <div className="message-toast__actions">
-            <button type="button" className="btn btn-primary btn-sm" onClick={openNotification}>
+            <Button size="sm" onClick={openNotification}>
               View Messages
-            </button>
-            <button type="button" className="btn btn-outline btn-sm" onClick={closeNotification}>
+            </Button>
+            <Button variant="outline" size="sm" onClick={closeNotification}>
               Dismiss
-            </button>
+            </Button>
           </div>
         </div>
       )}

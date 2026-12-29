@@ -1,3 +1,5 @@
+import Button from '../Button';
+
 export default function PasswordSection({
   passwordForm,
   onFieldChange,
@@ -139,13 +141,13 @@ export default function PasswordSection({
               <li>1 special character</li>
             </ul>
           </div>
-          <button type="submit" className="btn btn-primary password-requirements__action" disabled={passwordSaving}>
+          <Button type="submit" className="password-requirements__action" loading={passwordSaving} loadingLabel="Updating password">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <rect x="5" y="11" width="14" height="10" rx="2" />
               <path d="M8 11V8a4 4 0 0 1 8 0v3" />
             </svg>
-            {passwordSaving ? 'Updating...' : 'Change Password'}
-          </button>
+            Change Password
+          </Button>
         </div>
         {passwordError && <p className="state-message state-message--error">{passwordError}</p>}
         {passwordSuccess && <p className="profile-success">{passwordSuccess}</p>}

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { login as loginRequest } from '../services/api';
 import BrandMark from '../components/BrandMark';
+import Button from '../components/Button';
 import '../styles/auth.css';
 
 function Login() {
@@ -128,9 +129,9 @@ function Login() {
   </div>
 </div>
 
-          <button className="auth-button" type="submit" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign In'}
-          </button>
+          <Button className="auth-button" type="submit" loading={loading} loadingLabel="Signing in">
+            Sign In
+          </Button>
         </form>
 
         <p className="auth-footer">

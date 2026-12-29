@@ -1,4 +1,5 @@
 import { QRCodeCanvas } from 'qrcode.react';
+import Button from '../Button';
 
 export default function QRModal({ qrUrl, onClose, onDownload, onCopy }) {
   const modalCanvasId = 'profile-qr-modal';
@@ -33,15 +34,15 @@ export default function QRModal({ qrUrl, onClose, onDownload, onCopy }) {
           </a>
         </div>
         <div className="profile-qr-actions">
-          <button type="button" onClick={handleDownload} className="btn btn-primary">
+          <Button onClick={handleDownload}>
             Download
-          </button>
-          <button type="button" onClick={onCopy} className="btn btn-secondary">
+          </Button>
+          <Button variant="secondary" onClick={onCopy}>
             Copy Link
-          </button>
-          <button type="button" onClick={onClose} className="btn btn-outline">
+          </Button>
+          <Button variant="outline" onClick={onClose}>
             Close
-          </button>
+          </Button>
         </div>
       </div>
     </div>

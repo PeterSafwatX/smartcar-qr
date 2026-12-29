@@ -228,7 +228,7 @@ export default function Profile() {
         <section className="home-card profile-card">
           <p className="state-message state-message--error">{error || 'Unable to load profile.'}</p>
           <div style={{ marginTop: '1rem' }}>
-            <button type="button" className="btn btn-outline" onClick={handleLogout}>
+            <button type="button" className="btn btn-danger" onClick={handleLogout}>
               Log Out
             </button>
           </div>

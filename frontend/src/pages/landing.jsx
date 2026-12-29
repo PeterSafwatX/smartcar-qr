@@ -64,7 +64,7 @@ export default function Landing() {
             <Link to={nextPath} className="btn btn-primary">Open Dashboard</Link>
           ) : (
             <>
-              <Link to="/login" className="btn btn-outline landing-signin">Sign In</Link>
+              <Link to="/login" className="btn btn-secondary">Sign In</Link>
               <Link to="/signup" className="btn btn-primary">Get Started</Link>
             </>
           )}

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { signup as signupRequest } from '../services/api';
 import BrandMark from '../components/BrandMark';
+import Button from '../components/Button';
 import { getAnonymousDeviceId } from '../utils/anonymousId';
 import '../styles/auth.css';
 
@@ -198,9 +199,9 @@ function SignUp() {
             lowercase, number, and symbol.
           </p>
 
-          <button className="auth-button" type="submit" disabled={loading}>
-            {loading ? 'Creating account...' : 'Sign Up'}
-          </button>
+          <Button className="auth-button" type="submit" loading={loading} loadingLabel="Creating account">
+            Sign Up
+          </Button>
         </form>
 
         <p className="auth-footer">

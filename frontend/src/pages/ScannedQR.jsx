@@ -4,6 +4,7 @@ import { fetchVehicleByQrToken, postQrMessage } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { getAnonymousDeviceId } from '../utils/anonymousId';
 import { buildGoogleMapsUrl } from '../constants/appConfig';
+import Button from '../components/Button';
 
 export default function ScannedQR() {
   const { token } = useParams();
@@ -225,14 +226,15 @@ export default function ScannedQR() {
           )}
 
           <div className="qr-action-row">
-            <button
-              type="button"
-              className="btn btn-primary qr-send-btn"
+            <Button
+              className="qr-send-btn"
               onClick={handleSendMessage}
-              disabled={sending || (messageMode === 'custom' && !messageText.trim())}
+              loading={sending}
+              loadingLabel="Sending message"
+              disabled={messageMode === 'custom' && !messageText.trim()}
             >
-              {sending ? 'Sending...' : 'Send Message'}
-            </button>
+              Send Message
+            </Button>
           </div>
 
           {messageFeedback && (
@@ -253,14 +255,15 @@ export default function ScannedQR() {
             In case of an accident or hazard, notify the owner&apos;s registered emergency relative with your current GPS location.
           </p>
 
-          <button
-            type="button"
+          <Button
+            variant="danger"
             className="emergency-notify-btn"
             onClick={handleEmergencyNotify}
-            disabled={emergencySending}
+            loading={emergencySending}
+            loadingLabel="Acquiring GPS and notifying emergency relative"
           >
-            {emergencySending ? 'Acquiring GPS & Notifying...' : 'Notify Emergency Relative'}
-          </button>
+            Notify Emergency Relative
+          </Button>
 
           {emergencyFeedback && (
             <p className={emergencyFeedback.includes('Failed') ? 'scan-feedback scan-feedback--error' : 'scan-feedback scan-feedback--success'} role="status">

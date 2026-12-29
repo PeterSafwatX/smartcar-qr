@@ -3,6 +3,7 @@ import ServiceCard from '../components/ServiceCard';
 import { SERVICE_TYPE_OPTIONS } from '../constants/serviceTypes';
 import { fetchServices } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import Button from '../components/Button';
 import '../styles/auth.css';
 
 function matchesQuery(service, normalizedQuery) {
@@ -219,9 +220,9 @@ function Home() {
             </select>
           </label>
 
-          <button type="submit" className="btn btn-primary home-search-btn">
+          <Button type="submit" className="home-search-btn">
             Search
-          </button>
+          </Button>
         </div>
       </form>
 
@@ -229,9 +230,9 @@ function Home() {
         <div className="home-offers__header">
           <h2>Popular Services</h2>
           {filteredServices.length > 6 && (
-            <button type="button" className="home-offers__view-all" onClick={() => setShowAllOffers((current) => !current)}>
+            <Button variant="outline" size="sm" onClick={() => setShowAllOffers((current) => !current)}>
               {showAllOffers ? 'Show less' : 'View all'}
-            </button>
+            </Button>
           )}
         </div>
 

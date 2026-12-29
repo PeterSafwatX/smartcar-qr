@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { markThreadRead, sendMessage } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useMessagesPoll } from '../context/MessagesPollContext';
+import Button from '../components/Button';
 
 function Messages() {
   const location = useLocation();
@@ -206,9 +207,9 @@ function Messages() {
                 <p className="state-message">Anonymous messages cannot be replied to — no reply channel available.</p>
               ) : (
                 <div className="message-reply-panel__actions">
-                  <button type="button" className="btn btn-primary" onClick={handleSendAutoReply} disabled={sendingReply}>
-                    {sendingReply ? 'Sending...' : "Ok! I'm coming!"}
-                  </button>
+                  <Button onClick={handleSendAutoReply} loading={sendingReply} loadingLabel="Sending reply">
+                    Ok! I&apos;m coming!
+                  </Button>
                 </div>
               )}
             </div>

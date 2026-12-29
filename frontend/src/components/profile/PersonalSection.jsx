@@ -1,4 +1,5 @@
 import EditField from './EditField';
+import Button from '../Button';
 
 export function PersonalDisplay({ user, emergencyContact, vehicle, onEdit }) {
   return (
@@ -112,12 +113,12 @@ export function PersonalEditForm({ form, onFieldChange, onSubmit, onCancel, savi
       </section>
       {saveError && <p className="state-message state-message--error">{saveError}</p>}
       <div className="profile-form-actions">
-        <button type="submit" className="btn btn-primary" disabled={saving}>
-          {saving ? 'Saving...' : 'Save Changes'}
-        </button>
-        <button type="button" className="btn btn-secondary" onClick={onCancel}>
+        <Button type="submit" loading={saving} loadingLabel="Saving changes">
+          Save Changes
+        </Button>
+        <Button variant="secondary" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   );

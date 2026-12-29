@@ -139,7 +139,7 @@ function Users() {
                             </button>
                           </>
                         ) : (
-                          <span className="btn btn-outline btn-sm" style={{ flex: 1, opacity: 0.5, cursor: 'default' }}>
+                          <span className="btn btn-secondary btn-sm" style={{ flex: 1, opacity: 0.5, cursor: 'default' }}>
                             Unregistered
                           </span>
                         )}

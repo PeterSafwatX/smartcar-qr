@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { submitRegistration } from '../services/api';
+import Button from '../components/Button';
 import '../styles/auth.css';
 
 const initialForm = {
@@ -191,9 +192,9 @@ function Register() {
             </div>
           </fieldset>
 
-          <button className="auth-button" type="submit" disabled={loading}>
-            {loading ? 'Saving...' : 'Complete Registration'}
-          </button>
+          <Button className="auth-button" type="submit" loading={loading} loadingLabel="Saving registration">
+            Complete Registration
+          </Button>
         </form>
       </div>
     </div>
