@@ -111,8 +111,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   background: var(--surface-elevated);
   border: 1px solid var(--border);
@@ -963,8 +963,9 @@
 }
 
 .service-modal__close {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1045,9 +1046,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px;
   border-radius: var(--radius-sm);
   background: #ffffff;
   border: 1px solid var(--border);
@@ -1379,9 +1380,9 @@
 
 .users-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.15rem;
-  margin-top: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
 }
 
 .user-card {
@@ -1837,8 +1838,8 @@
 }
 
 .qr-message-mode-switch .btn {
-  min-width: 170px;
-  flex: 1 1 220px;
+  min-width: 0;
+  flex: 1 1 180px;
 }
 
 .qr-action-row {
@@ -2133,7 +2134,11 @@ html[data-theme='dark'] .appearance-picker__option--dark .appearance-picker__ico
     grid-template-columns: 1fr;
   }
 
-  .messages-sidebar,
+  .messages-sidebar {
+    min-height: auto;
+    max-height: 280px;
+  }
+
   .messages-chat-panel {
     min-height: auto;
   }
@@ -2144,6 +2149,16 @@ html[data-theme='dark'] .appearance-picker__option--dark .appearance-picker__ico
     flex-wrap: wrap;
   }
 
+  .btn-sm {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .dashboard-link {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-2);
+  }
+
   .landing-feature-grid,
   .home-highlights,
   .appearance-picker__options {
@@ -2151,25 +2166,35 @@ html[data-theme='dark'] .appearance-picker__option--dark .appearance-picker__ico
   }
 
   .landing-nav-actions {
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
 
   .dashboard-links {
     order: 3;
     width: 100%;
     justify-content: space-around;
-    padding-top: 0.4rem;
+    padding-top: var(--space-2);
     border-top: 1px solid var(--border-subtle);
   }
 
   .profile-row {
     grid-template-columns: 1fr;
-    gap: 0.25rem;
+    gap: var(--space-1);
   }
 
   .profile-header {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .password-requirements {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .password-requirements__action {
+    margin-left: 0;
+    width: 100%;
   }
 
   .profile-form-actions button,
@@ -2196,6 +2221,7 @@ html[data-theme='dark'] .appearance-picker__option--dark .appearance-picker__ico
 
 @media (max-width: 480px) {
   .landing-feature-grid,
+  .home-highlights,
   .appearance-picker__options,
   .service-list,
   .home-stats {

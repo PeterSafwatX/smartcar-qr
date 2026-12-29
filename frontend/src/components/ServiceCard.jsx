@@ -1,131 +1,72 @@
 import { memo, useState } from 'react';
 import { getServiceTypeLabel } from '../constants/serviceTypes';
+import Modal from './Modal';
 
 const SERVICE_DETAILS = {
   TYRE_CHANGE: {
     description: 'Quick tyre replacement and puncture repair for safe driving.',
-    phone: '+1 (415) 555-0148',
+    phone: '+20 100 555 0101',
     price: 'From EGP 200',
     tone: 'green',
   },
   OIL_CHANGE: {
     description: 'Engine oil replacement to keep your vehicle running smoothly.',
-    phone: '+1 (415) 555-0132',
+    phone: '+20 100 555 0102',
     price: 'From EGP 300',
     tone: 'blue',
   },
   CAR_WASH: {
     description: 'Exterior wash, detailing, and interior refresh service.',
-    phone: '+1 (415) 555-0120',
+    phone: '+20 100 555 0103',
     price: 'From EGP 150',
     tone: 'purple',
   },
   TOW_SERVICE: {
     description: 'Reliable roadside towing and vehicle recovery assistance.',
-    phone: '+1 (415) 555-0199',
+    phone: '+20 100 555 0104',
     price: 'From EGP 450',
     tone: 'orange',
   },
   BATTERY_REPLACEMENT: {
     description: 'Battery diagnostics and replacement for power issues.',
-    phone: '+1 (415) 555-0177',
+    phone: '+20 100 555 0105',
     price: 'From EGP 250',
     tone: 'orange',
   },
   BRAKE_SERVICE: {
     description: 'Brake inspection, pad replacement, and safe stopping checks.',
-    phone: '+1 (415) 555-0142',
+    phone: '+20 100 555 0106',
     price: 'From EGP 350',
     tone: 'red',
   },
   ENGINE_DIAGNOSTICS: {
     description: 'Advanced engine checks to find faults and performance issues.',
-    phone: '+1 (415) 555-0165',
+    phone: '+20 100 555 0107',
     price: 'From EGP 400',
     tone: 'blue',
   },
   AC_SERVICE: {
     description: 'Air-conditioning inspection and cooling system repair.',
-    phone: '+1 (415) 555-0109',
+    phone: '+20 100 555 0108',
     price: 'From EGP 400',
     tone: 'cyan',
   },
-  CAR_DETAILING: {
-    description: 'Interior and exterior detailing for a premium finish.',
-    phone: '+1 (415) 555-0114',
-    price: 'From EGP 500',
-    tone: 'purple',
-  },
-  WHEEL_ALIGNMENT: {
-    description: 'Wheel alignment adjustments for better handling and tire life.',
-    phone: '+1 (415) 555-0136',
-    price: 'From EGP 220',
-    tone: 'green',
-  },
-  WHEEL_BALANCING: {
-    description: 'Precision balancing for a smoother ride and reduced vibration.',
-    phone: '+1 (415) 555-0158',
-    price: 'From EGP 180',
-    tone: 'cyan',
-  },
-  WINDSHIELD_REPAIR: {
-    description: 'Windshield crack repair and visibility restoration.',
-    phone: '+1 (415) 555-0182',
-    price: 'From EGP 280',
-    tone: 'blue',
-  },
-  GLASS_REPLACEMENT: {
-    description: 'Glass replacement for windshields and side windows.',
-    phone: '+1 (415) 555-0188',
-    price: 'From EGP 600',
-    tone: 'blue',
-  },
-  ENGINE_REPAIR: {
-    description: 'Mechanical repair for engine performance and reliability issues.',
-    phone: '+1 (415) 555-0192',
-    price: 'From EGP 750',
-    tone: 'red',
-  },
-  TRANSMISSION_SERVICE: {
-    description: 'Transmission maintenance and repair for smoother driving.',
-    phone: '+1 (415) 555-0143',
-    price: 'From EGP 650',
-    tone: 'orange',
-  },
-  SUSPENSION_REPAIR: {
-    description: 'Suspension checks and repairs for ride comfort and control.',
-    phone: '+1 (415) 555-0171',
-    price: 'From EGP 480',
-    tone: 'green',
-  },
   CAR_ELECTRICAL: {
     description: 'Electrical diagnostics and repairs for the vehicle system.',
-    phone: '+1 (415) 555-0161',
+    phone: '+20 100 555 0109',
     price: 'From EGP 320',
     tone: 'orange',
   },
-  INSPECTION_SERVICE: {
-    description: 'Vehicle inspection and safety checks before road use.',
-    phone: '+1 (415) 555-0151',
-    price: 'From EGP 200',
-    tone: 'blue',
-  },
-  CAR_POLISHING: {
-    description: 'Paint enhancement and polish treatment for a clean finish.',
-    phone: '+1 (415) 555-0128',
-    price: 'From EGP 260',
-    tone: 'purple',
-  },
   FUEL_DELIVERY: {
     description: 'Emergency fuel delivery to get you moving again fast.',
-    phone: '+1 (415) 555-0104',
+    phone: '+20 100 555 0110',
     price: 'From EGP 120',
     tone: 'cyan',
   },
 };
 
 function ServiceTypeIcon({ type }) {
-  if (type === 'CAR_WASH' || type === 'CAR_DETAILING' || type === 'CAR_POLISHING') {
+  if (type === 'CAR_WASH') {
     return (
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M4 14s1-7 8-7 8 7 8 7" />
@@ -133,7 +74,7 @@ function ServiceTypeIcon({ type }) {
       </svg>
     );
   }
-  if (type === 'TYRE_CHANGE' || type === 'WHEEL_ALIGNMENT' || type === 'WHEEL_BALANCING') {
+  if (type === 'TYRE_CHANGE') {
     return (
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <circle cx="12" cy="12" r="8" />
@@ -191,7 +132,7 @@ const ServiceCard = memo(function ServiceCard({ service }) {
 
   const detail = SERVICE_DETAILS[service.service_type] || {
     description: 'Professional vehicle service for your maintenance and repair needs.',
-    phone: '+1 (415) 555-0000',
+    phone: '+20 100 555 0100',
   };
 
   const phoneValue = service.phone || detail.phone;
@@ -222,40 +163,29 @@ const ServiceCard = memo(function ServiceCard({ service }) {
         </span>
       </article>
 
-      {isOpen && (
-        <div className="service-modal-backdrop" onClick={() => setIsOpen(false)} role="presentation">
-          <div className="service-modal" onClick={(event) => event.stopPropagation()} role="dialog" aria-modal="true" aria-label={`${service.service_name} details`}>
-            <div className="service-modal__header">
-              <h2>{service.service_name}</h2>
-              <button type="button" className="service-modal__close" onClick={() => setIsOpen(false)} aria-label="Close dialog">
-                ×
-              </button>
-            </div>
-
-            <div className="service-modal__body">
-              <p>
-                <strong>Service type:</strong> {getServiceTypeLabel(service.service_type)}
-              </p>
-              <p>
-                <strong>Availability:</strong>{' '}
-                <span className={`status ${service.availability ? 'available' : 'unavailable'}`}>
-                  {service.availability ? 'Available' : 'Unavailable'}
-                </span>
-              </p>
-              <p>
-                <strong>Description:</strong> {service.description || detail.description}
-              </p>
-              <p>
-                <strong>Phone:</strong>{' '}
-                <a href={`tel:${phoneValue.replace(/\s+/g, '')}`}>{phoneValue}</a>
-              </p>
-              <p>
-                <strong>Location:</strong> {service.location}
-              </p>
-            </div>
-          </div>
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title={service.service_name}>
+        <div className="service-modal__body">
+          <p>
+            <strong>Service type:</strong> {getServiceTypeLabel(service.service_type)}
+          </p>
+          <p>
+            <strong>Availability:</strong>{' '}
+            <span className={`status ${service.availability ? 'available' : 'unavailable'}`}>
+              {service.availability ? 'Available' : 'Unavailable'}
+            </span>
+          </p>
+          <p>
+            <strong>Description:</strong> {service.description || detail.description}
+          </p>
+          <p>
+            <strong>Phone:</strong>{' '}
+            <a href={`tel:${phoneValue.replace(/\s+/g, '')}`}>{phoneValue}</a>
+          </p>
+          <p>
+            <strong>Location:</strong> {service.location}
+          </p>
         </div>
-      )}
+      </Modal>
     </>
   );
 });
