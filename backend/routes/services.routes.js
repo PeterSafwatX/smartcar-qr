@@ -2,7 +2,7 @@ const express = require("express");
 
 const {
     getServices
-} = require("../controllers/serviceController");
+} = require("../controllers/services.controller");
 
 const router = express.Router();
 

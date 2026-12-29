@@ -2,12 +2,14 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
     "postinstall": "prisma generate",
+    "seed:services": "node scripts/seed-services.js",
     "test:register": "node scripts/test-signup.js",
+    "test:messages": "node scripts/test-messages-flow.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

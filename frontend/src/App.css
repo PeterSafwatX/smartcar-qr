@@ -1583,11 +1583,6 @@
 
 .message-thread__top,
 .message-thread__meta,
-.messages-chat-panel--empty {
-  align-items: center;
-  justify-content: center;
-}
-
 .messages-chat-header {
   display: flex;
   align-items: center;

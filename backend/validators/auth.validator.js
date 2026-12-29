@@ -4,26 +4,33 @@ const USERNAME_MIN_LENGTH = 3;
 const USERNAME_MAX_LENGTH = 50;
 const USERNAME_PATTERN = /^[a-zA-Z0-9_]+$/;
 
-function validateAccountFields({ username, password, confirmPassword }) {
+function validateUsername(username) {
     const errors = [];
 
     if (typeof username !== "string" || username.trim().length === 0) {
         errors.push("Username is required.");
-    } else {
-        const trimmedUsername = username.trim();
-
-        if (trimmedUsername.length < USERNAME_MIN_LENGTH) {
-            errors.push(`Username must be at least ${USERNAME_MIN_LENGTH} characters.`);
-        }
-
-        if (trimmedUsername.length > USERNAME_MAX_LENGTH) {
-            errors.push(`Username must be at most ${USERNAME_MAX_LENGTH} characters.`);
-        }
-
-        if (!USERNAME_PATTERN.test(trimmedUsername)) {
-            errors.push("Username may only contain letters, numbers, and underscores.");
-        }
+        return errors;
     }
+
+    const trimmedUsername = username.trim();
+
+    if (trimmedUsername.length < USERNAME_MIN_LENGTH) {
+        errors.push(`Username must be at least ${USERNAME_MIN_LENGTH} characters.`);
+    }
+
+    if (trimmedUsername.length > USERNAME_MAX_LENGTH) {
+        errors.push(`Username must be at most ${USERNAME_MAX_LENGTH} characters.`);
+    }
+
+    if (!USERNAME_PATTERN.test(trimmedUsername)) {
+        errors.push("Username may only contain letters, numbers, and underscores.");
+    }
+
+    return errors;
+}
+
+function validateAccountFields({ username, password, confirmPassword }) {
+    const errors = [...validateUsername(username)];
 
     errors.push(...validatePassword(password));
 
@@ -55,6 +62,7 @@ function validateLoginInput({ username, password }) {
 }
 
 module.exports = {
+    validateUsername,
     validateSignupInput,
     validateLoginInput
 };

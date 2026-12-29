@@ -54,9 +54,6 @@ export default function Profile() {
   const [passwordError, setPasswordError] = useState('');
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [passwordSaving, setPasswordSaving] = useState(false);
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [section, setSection] = useState('account');
   const [theme, setTheme] = useState(() => resolveTheme(getStoredTheme()));
@@ -288,12 +285,6 @@ export default function Profile() {
                     passwordSaving={passwordSaving}
                     passwordError={passwordError}
                     passwordSuccess={passwordSuccess}
-                    showCurrentPassword={showCurrentPassword}
-                    setShowCurrentPassword={setShowCurrentPassword}
-                    showNewPassword={showNewPassword}
-                    setShowNewPassword={setShowNewPassword}
-                    showConfirmPassword={showConfirmPassword}
-                    setShowConfirmPassword={setShowConfirmPassword}
                   />
                 )}
                 {section === 'appearance' && <AppearanceSection theme={theme} onChange={setTheme} />}

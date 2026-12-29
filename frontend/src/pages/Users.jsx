@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { buildApiUrl } from '../services/api';
+import { fetchUsers as fetchUsersRequest } from '../services/api';
 import { QRCodeCanvas } from 'qrcode.react';
 import '../App.css';
 
@@ -18,16 +18,11 @@ function Users() {
       setLoading(true);
       setError('');
       try {
-        const res = await fetch(buildApiUrl('/users'), {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-          signal: controller.signal,
-        });
+        const { ok, status, data } = await fetchUsersRequest(token, { signal: controller.signal });
         if (controller.signal.aborted) return;
-        if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          throw new Error(body?.message || `Server returned ${res.status}`);
+        if (!ok) {
+          throw new Error(data?.message || `Server returned ${status}`);
         }
-        const data = await res.json();
         const list = Array.isArray(data) ? data : data.users || data.items || [];
         setUsers(list);
       } catch (err) {

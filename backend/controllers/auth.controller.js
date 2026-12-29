@@ -105,6 +105,13 @@ async function signup(req, res) {
     } catch (error) {
         console.error("Signup error:", error);
 
+        if (error.code === "P2002") {
+            return res.status(409).json({
+                success: false,
+                message: "Username is already taken."
+            });
+        }
+
         const response = {
             success: false,
             message: "Unable to create account. Please try again later."
@@ -199,74 +206,35 @@ async function login(req, res) {
     }
 }
 
-async function getMe(req, res) {
-    try {
-        const userId = req.user.userId;
-
-        const user = await prisma.user.findUnique({
-            where: {
-                user_id: userId
-            },
-            select: {
-                user_id: true,
-                username: true,
-                name: true,
-                age: true,
-                phone: true,
-                email: true,
-                emergencyContacts: {
-                    select: {
-                        contact_id: true,
-                        relative_name: true,
-                        relative_phone: true,
-                        relationship: true
-                    },
-                    orderBy: {
-                        contact_id: "desc"
-                    },
-                    take: 1
-                },
-                vehicle: {
-                    select: {
-                        vehicle_id: true,
-                        plate_number: true,
-                        car_name: true,
-                        year_model: true,
-                        qr_token: true
-                    }
-                }
-            }
-        });
-
-        if (!user) {
-            return res.status(404).json({
-                success: false,
-                message: "User not found."
-            });
+const profileSelect = {
+    user_id: true,
+    username: true,
+    name: true,
+    age: true,
+    phone: true,
+    email: true,
+    emergencyContacts: {
+        select: {
+            contact_id: true,
+            relative_name: true,
+            relative_phone: true,
+            relationship: true
+        },
+        orderBy: {
+            contact_id: "desc"
+        },
+        take: 1
+    },
+    vehicle: {
+        select: {
+            vehicle_id: true,
+            plate_number: true,
+            car_name: true,
+            year_model: true,
+            qr_token: true
         }
-
-        return res.status(200).json({
-            success: true,
-            user: {
-                user_id: user.user_id,
-                username: user.username,
-                name: user.name,
-                age: user.age,
-                phone: user.phone,
-                email: user.email
-            },
-            emergencyContact: user.emergencyContacts[0] || null,
-            vehicle: user.vehicle || null
-        });
-    } catch (error) {
-        console.error("Get current user error:", error.message);
-
-        return res.status(500).json({
-            success: false,
-            message: "Unable to retrieve profile information."
-        });
     }
-}
+};
 
 function formatProfileResponse(user) {
     return {
@@ -282,6 +250,35 @@ function formatProfileResponse(user) {
         emergencyContact: user.emergencyContacts[0] || null,
         vehicle: user.vehicle || null
     };
+}
+
+async function getMe(req, res) {
+    try {
+        const userId = req.user.userId;
+
+        const user = await prisma.user.findUnique({
+            where: {
+                user_id: userId
+            },
+            select: profileSelect
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found."
+            });
+        }
+
+        return res.status(200).json(formatProfileResponse(user));
+    } catch (error) {
+        console.error("Get current user error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to retrieve profile information."
+        });
+    }
 }
 
 async function updateMe(req, res) {
@@ -438,33 +435,7 @@ async function updateMe(req, res) {
 
         const updatedUser = await prisma.user.findUnique({
             where: { user_id: userId },
-            select: {
-                user_id: true,
-                username: true,
-                name: true,
-                age: true,
-                phone: true,
-                email: true,
-                emergencyContacts: {
-                    select: {
-                        contact_id: true,
-                        relative_name: true,
-                        relative_phone: true,
-                        relationship: true
-                    },
-                    orderBy: { contact_id: "desc" },
-                    take: 1
-                },
-                vehicle: {
-                    select: {
-                        vehicle_id: true,
-                        plate_number: true,
-                        car_name: true,
-                        year_model: true,
-                        qr_token: true
-                    }
-                }
-            }
+            select: profileSelect
         });
 
         return res.status(200).json({

@@ -31,10 +31,21 @@ async function getOrCreateConversation(userId, otherUserId) {
     return conversation;
 }
 
+function parseBigIntId(value) {
+    const str = String(value ?? "").trim();
+    if (!/^\d+$/.test(str)) return null;
+    try {
+        return BigInt(str);
+    } catch {
+        return null;
+    }
+}
+
 function buildConversationThread(conversation, userId) {
     const counterpart = conversation.participant_a_id === userId ? conversation.participantB : conversation.participantA;
     const lastMessage = conversation.messages[conversation.messages.length - 1] || null;
     const unread = conversation.messages.filter((m) => m.recipient_id === userId && !m.read_at).length;
+    const sortDate = lastMessage ? lastMessage.created_at : conversation.last_message_at;
     return {
         id: String(conversation.conversation_id),
         senderName: counterpart?.name || counterpart?.username || "User",
@@ -54,6 +65,7 @@ function buildConversationThread(conversation, userId) {
             kind: m.kind,
         })),
         isAnonymous: false,
+        _sortKey: new Date(sortDate).getTime(),
     };
 }
 
@@ -134,18 +146,7 @@ async function getMessages(req, res) {
         }
 
         const allThreads = [...threads, ...anonThreads];
-        allThreads.sort((a, b) => {
-            const getTime = (t) => {
-                if (t._sortKey !== undefined) return t._sortKey;
-                const conv = conversations.find((c) => String(c.conversation_id) === t.id);
-                if (conv) {
-                    const last = conv.messages[conv.messages.length - 1];
-                    return last ? new Date(last.created_at).getTime() : new Date(conv.last_message_at).getTime();
-                }
-                return 0;
-            };
-            return getTime(b) - getTime(a);
-        });
+        allThreads.sort((a, b) => (b._sortKey || 0) - (a._sortKey || 0));
 
         const finalThreads = allThreads.map(({ _sortKey, vehicleId, anonHash, ...rest }) => ({
             ...rest,
@@ -203,7 +204,10 @@ async function markThreadRead(req, res) {
             return res.json({ success: true, threadId, updated: result.count });
         }
 
-        const conversationId = BigInt(threadId);
+        const conversationId = parseBigIntId(threadId);
+        if (!conversationId) {
+            return res.status(400).json({ success: false, message: "Invalid thread id." });
+        }
         const conversation = await prisma.conversation.findFirst({
             where: { conversation_id: conversationId, OR: [{ participant_a_id: req.user.userId }, { participant_b_id: req.user.userId }] },
             select: { conversation_id: true },
@@ -237,7 +241,10 @@ async function sendMessage(req, res) {
     if (!body) return res.status(400).json({ success: false, message: "Message text is required." });
 
     try {
-        const conversationId = BigInt(threadId);
+        const conversationId = parseBigIntId(threadId);
+        if (!conversationId) {
+            return res.status(400).json({ success: false, message: "Invalid thread id." });
+        }
         const conversation = await prisma.conversation.findFirst({
             where: { conversation_id: conversationId, OR: [{ participant_a_id: req.user.userId }, { participant_b_id: req.user.userId }] },
             select: { conversation_id: true, participant_a_id: true, participant_b_id: true },

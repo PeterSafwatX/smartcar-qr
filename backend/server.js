@@ -3,7 +3,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const prisma = require("./db");
-const serviceRoutes = require("./routes/serviceRoutes");
+const serviceRoutes = require("./routes/services.routes");
 const authRoutes = require("./routes/auth.routes");
 const registrationRoutes = require("./routes/registration.routes");
 const messagesRoutes = require("./routes/messages.routes");
@@ -40,6 +40,18 @@ app.use("/api/services", serviceRoutes);
 app.use("/api/users", usersRoutes);
 app.use("/api/vehicles", vehiclesRoutes);
 app.use("/api/qr", qrRoutes);
+
+app.use((req, res) => {
+    res.status(404).json({ success: false, message: "Endpoint not found." });
+});
+
+app.use((err, req, res, _next) => {
+    if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+        return res.status(400).json({ success: false, message: "Invalid JSON payload." });
+    }
+    console.error("Unhandled server error:", err);
+    return res.status(500).json({ success: false, message: "Internal server error." });
+});
 
 if (require.main === module) {
     app.listen(PORT, () => {

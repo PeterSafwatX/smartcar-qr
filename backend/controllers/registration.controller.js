@@ -81,6 +81,25 @@ async function submitRegistration(req, res) {
             });
         }
 
+        const existingPlate = await prisma.vehicle.findFirst({
+            where: {
+                plate_number: trimmedPlateNumber,
+                NOT: {
+                    user_id: userId
+                }
+            },
+            select: {
+                vehicle_id: true
+            }
+        });
+
+        if (existingPlate) {
+            return res.status(409).json({
+                success: false,
+                message: "Plate number is already registered."
+            });
+        }
+
         const qrToken = generateQrToken();
 
         /*
@@ -154,6 +173,13 @@ async function submitRegistration(req, res) {
 
     } catch (error) {
         console.error("Registration error:", error.message);
+
+        if (error.code === "P2002") {
+            return res.status(409).json({
+                success: false,
+                message: "A registration field value is already in use."
+            });
+        }
 
         const response = {
             success: false,

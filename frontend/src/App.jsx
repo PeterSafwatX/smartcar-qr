@@ -12,7 +12,7 @@ const SignUp = lazy(() => import("./pages/SignUp"));
 const Messages = lazy(() => import("./pages/Messages"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Users = lazy(() => import("./pages/Users"));
-const Landing = lazy(() => import("./pages/landing"));
+const Landing = lazy(() => import("./pages/Landing"));
 const ScannedQR = lazy(() => import("./pages/ScannedQR"));
 
 function App() {
