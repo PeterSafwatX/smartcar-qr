@@ -108,19 +108,17 @@
 **As a** vehicle owner, **I want to** browse automotive services, **so that** I can find a service I need.
 
 **Acceptance Criteria:**
-- Available automotive services are displayed.
-- Each service displays its name.
-- Each service displays its service type.
-- Each service displays its location.
-- Service availability is displayed.
-- The user can open a service to view additional details.
+- The 10 seeded automotive services are displayed.
+- Each service displays its name, starting price in EGP, and availability status.
+- Opening a service card displays an accessible modal with its service type, availability, description, contact phone number, and Egyptian governorate location.
+- The modal supports closing via button, backdrop click, or `Escape`, and traps keyboard focus inside while open.
 
 ### US-10 — Search for a Service
 **As a** vehicle owner, **I want to** search for a service, **so that** I can find it quickly.
 
 **Acceptance Criteria:**
 - A search field is available.
-- The user can search by service name.
+- The user can search by service name or governorate location.
 - Search is case-insensitive.
 - Matching services are displayed.
 - Clearing the search displays all services again.
@@ -129,8 +127,8 @@
 **As a** vehicle owner, **I want to** filter services, **so that** I can find relevant automotive providers.
 
 **Acceptance Criteria:**
-- The user can filter by service type.
-- The user can filter by location.
+- The user can filter by the 10 service types.
+- The user can filter by Egyptian governorate location.
 - The user can filter by availability.
 - Multiple filters can be applied.
 - Results update according to the selected filters.
@@ -147,7 +145,8 @@
 - Personal information is displayed.
 - Emergency contact information is displayed.
 - Vehicle information is displayed.
-- The user's QR code is accessible.
+- The user's QR code is accessible in an enlarged modal with Download and Copy Link actions.
+- Appearance theme preferences (Light and Dark) can be switched from the profile sidebar.
 - Only the authenticated user can access their profile.
 
 ### US-13 — Edit Profile
@@ -176,7 +175,7 @@
 **As a** registered user, **I want to** log out, **so that** my account remains protected.
 
 **Acceptance Criteria:**
-- A logout option is available.
+- A logout option is available in the profile sidebar (and on the profile error recovery view).
 - The authentication session is cleared.
 - The user is redirected to Login.
 - The user can no longer access protected pages without authenticating again.
@@ -294,11 +293,9 @@
 **As a** vehicle owner, **I want** emergency messages to be clearly identified, **so that** I can prioritize urgent situations.
 
 **Acceptance Criteria:**
-- Emergency messages have a distinct visual indicator.
-- Emergency communications can be distinguished from normal messages.
-- Emergency information is easy to identify.
-- Emergency conversations are prioritized visually.
-- Emergency location information is displayed when available.
+- Emergency messages are marked with `kind: "EMERGENCY"` and `emergency: true` on the conversation payload.
+- Emergency communications include the accident alert text so they are clearly distinguishable in the inbox preview and message thread.
+- Emergency GPS coordinates are formatted into a Google Maps link inside the message text when location is available.
 
 ### US-25 — Mark Anonymous Conversation as Read
 **As a** vehicle owner, **I want to** mark anonymous messages as read, **so that** I can keep track of which messages require my attention.
