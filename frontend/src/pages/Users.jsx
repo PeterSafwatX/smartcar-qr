@@ -102,8 +102,8 @@ function Users() {
                           {qrToken ? (
                             <QRCodeCanvas value={qrLink} size={56} includeMargin={false} />
                           ) : (
-                            <div style={{ width: 56, height: 56, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--surface-input)', borderRadius: 4 }}>
-                              <span style={{ fontSize: '0.7rem', color: 'var(--muted)' }}>No QR</span>
+                            <div className="user-card__qr-empty">
+                              <span>No QR</span>
                             </div>
                           )}
                         </div>
@@ -125,8 +125,7 @@ function Users() {
                               href={qrLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="btn btn-primary btn-sm"
-                              style={{ flex: 1 }}
+                              className="btn btn-primary btn-sm user-card__footer-action"
                             >
                               Open QR
                             </a>
@@ -139,7 +138,7 @@ function Users() {
                             </button>
                           </>
                         ) : (
-                          <span className="btn btn-secondary btn-sm" style={{ flex: 1, opacity: 0.5, cursor: 'default' }}>
+                          <span className="btn btn-secondary btn-sm user-card__footer-status">
                             Unregistered
                           </span>
                         )}

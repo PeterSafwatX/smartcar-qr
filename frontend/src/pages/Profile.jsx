@@ -16,6 +16,7 @@ import { PersonalDisplay, PersonalEditForm } from '../components/profile/Persona
 import PasswordSection from '../components/profile/PasswordSection';
 import AppearanceSection from '../components/profile/AppearanceSection';
 import QRModal from '../components/profile/QRModal';
+import Button from '../components/Button';
 import '../styles/auth.css';
 
 function buildFormFromProfile(profile) {
@@ -227,10 +228,10 @@ export default function Profile() {
       <main className="page-shell dashboard-page">
         <section className="home-card profile-card">
           <p className="state-message state-message--error">{error || 'Unable to load profile.'}</p>
-          <div style={{ marginTop: '1rem' }}>
-            <button type="button" className="btn btn-danger" onClick={handleLogout}>
+          <div className="profile-error-actions">
+            <Button variant="danger" onClick={handleLogout}>
               Log Out
-            </button>
+            </Button>
           </div>
         </section>
       </main>

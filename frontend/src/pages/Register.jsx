@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { submitRegistration } from '../services/api';
+import BrandMark from '../components/BrandMark';
 import Button from '../components/Button';
 import '../styles/auth.css';
 
@@ -58,7 +59,10 @@ function Register() {
   return (
     <div className="auth-page">
       <div className="auth-card auth-card-wide">
-        <h1>SmartCar QR</h1>
+        <Link to="/" className="auth-brand">
+          <BrandMark />
+          <span>SmartCar QR</span>
+        </Link>
         <p className="auth-subtitle">
           Complete your registration with your personal and vehicle details
         </p>

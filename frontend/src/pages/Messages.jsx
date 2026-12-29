@@ -216,7 +216,7 @@ function Messages() {
           </section>
         ) : (
           !loading && (
-            <section className="messages-chat-panel" style={{ alignItems: 'center', justifyContent: 'center' }}>
+            <section className="messages-chat-panel messages-chat-panel--empty">
               <p className="state-message">Select a thread from the inbox to view messages.</p>
             </section>
           )

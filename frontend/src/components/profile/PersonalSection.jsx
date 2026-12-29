@@ -91,20 +91,20 @@ export function PersonalEditForm({ form, onFieldChange, onSubmit, onCancel, savi
         <div className="profile-section-header">
           <h2>Edit Personal &amp; Vehicle Details</h2>
         </div>
-        <h3 style={{ fontSize: '1rem', marginTop: '0.5rem', color: 'var(--text-h)' }}>Personal Information</h3>
+        <h3 className="profile-edit-subheading">Personal Information</h3>
         <div className="profile-edit-grid">
           <EditField id="age" label="Age" type="number" value={String(form.age)} onChange={(v) => onFieldChange('age', v)} />
           <EditField id="phone" label="Phone Number" value={form.phone} onChange={(v) => onFieldChange('phone', v)} />
         </div>
 
-        <h3 style={{ fontSize: '1rem', marginTop: '1rem', color: 'var(--text-h)' }}>Emergency Contact</h3>
+        <h3 className="profile-edit-subheading">Emergency Contact</h3>
         <div className="profile-edit-grid">
           <EditField id="relativeName" label="Relative Name" value={form.relativeName} onChange={(v) => onFieldChange('relativeName', v)} />
           <EditField id="relativePhone" label="Relative Phone" value={form.relativePhone} onChange={(v) => onFieldChange('relativePhone', v)} />
           <EditField id="relationship" label="Relationship" value={form.relationship} onChange={(v) => onFieldChange('relationship', v)} placeholder="e.g. Spouse, Sibling" />
         </div>
 
-        <h3 style={{ fontSize: '1rem', marginTop: '1rem', color: 'var(--text-h)' }}>Vehicle Information</h3>
+        <h3 className="profile-edit-subheading">Vehicle Information</h3>
         <div className="profile-edit-grid">
           <EditField id="plateNumber" label="Plate Number" value={form.plateNumber} onChange={(v) => onFieldChange('plateNumber', v)} />
           <EditField id="carName" label="Car Model / Name" value={form.carName} onChange={(v) => onFieldChange('carName', v)} />

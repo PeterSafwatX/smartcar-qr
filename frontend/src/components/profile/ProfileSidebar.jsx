@@ -18,10 +18,10 @@ export default function ProfileSidebar({ user, section, onSectionChange, onLogou
           </svg>
         </div>
         <div>
-          <strong style={{ display: 'block', color: 'var(--text-h)', fontSize: '0.95rem' }}>
+          <strong className="profile-user-name">
             {user?.name || user?.username}
           </strong>
-          <span style={{ color: 'var(--muted)', fontSize: '0.82rem' }}>@{user?.username}</span>
+          <span className="profile-user-handle">@{user?.username}</span>
         </div>
       </div>
 

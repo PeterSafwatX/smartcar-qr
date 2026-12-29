@@ -115,10 +115,10 @@ function DashboardLayout() {
           <div className="message-toast__content">
             <span className="message-toast__badge">Alert</span>
             <div>
-              <strong style={{ color: 'var(--text-h)', display: 'block', fontSize: '0.92rem' }}>
+              <strong className="message-toast__title">
                 {activeNotification.title}
               </strong>
-              <p style={{ margin: '0.2rem 0 0', color: 'var(--text-secondary)', fontSize: '0.84rem' }}>
+              <p className="message-toast__subtitle">
                 {activeNotification.subtitle}
               </p>
             </div>
